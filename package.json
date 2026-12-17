@@ -4,9 +4,9 @@
   "description": "KomMonitor processing engine that performs indicator computation based on base indicators or other spatial resources.",
   "main": "index.js",
   "scripts": {
+    "test": "node --test test/*.test.js",
     "prestart": "jsdoc -c jsdoc.json",
     "start": "node index.js",
-    "test": "node --test",
     "release": "release-it"
   },
   "repository": {
@@ -50,7 +50,13 @@
   "jshintConfig": {
     "undef": true,
     "unused": true,
-    "esversion": 8
+    "esversion": 11,
+    "node": true,
+    "globals": {
+      "structuredClone": false,
+      "fetch": false,
+      "TextDecoder": false
+    }
   },
   "overrides": {
     "oas3-tools": {
